@@ -93,21 +93,33 @@ st.markdown("""
         font-weight: 600;
         margin-top: 0.5rem;
     }
+/* Pestañas adaptables (corregidas) */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
+        gap: 10px;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+        padding-bottom: 6px;
     }
     .stTabs [data-baseweb="tab"] {
-        background-color: var(--secondary-background-color);
-        color: var(--text-color);
-        border-radius: 10px 10px 0 0;
-        padding: 0.6rem 1.2rem;
-        font-weight: 600;
-        border: 1px solid rgba(128, 128, 128, 0.2);
-        border-bottom: none;
+        background-color: var(--secondary-background-color) !important;
+        color: var(--text-color) !important;
+        border-radius: 10px !important;
+        padding: 0.55rem 1.25rem !important;
+        font-weight: 600 !important;
+        border: 1px solid rgba(128, 128, 128, 0.22) !important;
+        height: auto !important;
+        white-space: nowrap !important;
     }
-    .stTabs [aria-selected="true"] {
+    .stTabs [data-baseweb="tab"][aria-selected="true"] {
         background-color: #203A43 !important;
         color: #FFFFFF !important;
+        border-color: #203A43 !important;
+    }
+    .stTabs [data-baseweb="tab"][aria-selected="true"] p {
+        color: #FFFFFF !important;
+    }
+    /* Oculta la línea roja inferior por defecto de Streamlit */
+    .stTabs [data-baseweb="tab-highlight"] {
+        background-color: transparent !important;
     }
     .stButton > button[kind="primary"] {
         background: linear-gradient(90deg, #1F6E8C 0%, #2C5364 100%);
